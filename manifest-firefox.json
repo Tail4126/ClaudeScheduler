@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "Claude Scheduler",
+  "version": "2.2.1",
+  "description": "指定した時刻に claude.ai を開いて、登録した文章を自動で送信します（4スロット）",
+  "permissions": ["alarms", "storage", "scripting"],
+  "host_permissions": ["https://claude.ai/*"],
+  "background": {
+    "scripts": ["background.js"],
+    "type": "module"
+  },
+  "icons": {
+    "16": "icons/on-16.png",
+    "32": "icons/on-32.png",
+    "48": "icons/on-48.png",
+    "128": "icons/on-128.png"
+  },
+  "action": {
+    "default_title": "Claude Scheduler",
+    "default_icon": {
+      "16": "icons/off-16.png",
+      "32": "icons/off-32.png"
+    }
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "claude-scheduler@example.com",
+      "strict_min_version": "142.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  }
+}

@@ -1,0 +1,108 @@
+<!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Claude Scheduler</title>
+  <link rel="stylesheet" href="options.css">
+  <script type="module" src="options.js"></script>
+</head>
+<body>
+  <header class="page-head">
+    <h1>Claude Scheduler</h1>
+    <p class="note">
+      指定した時刻に claude.ai のタブを開き、登録した文章を送信します。ブラウザが起動している間だけ動作し、
+      PC のスリープなどで予定時刻から 10 分を超えて遅れた場合は、その回の送信を行いません。
+    </p>
+    <p class="note">
+      モデルは一覧から選びます。一覧にないモデルは「その他（手入力）」を選び、claude.ai のモデル選択メニューに表示される名前（例: Opus 5.6）をそのまま入力します。「変更しない」の場合は claude.ai の現在の設定のまま送信し、
+      指定したモデル・エフォートを選べなかったときは送信しません。「送信前の待ち時間」は、画面が表示されてから操作を始めるまでの秒数です（0〜300 秒）。
+    </p>
+  </header>
+
+  <section class="summary" id="summary" data-state="idle" aria-live="polite">
+    <span class="summary-dot" aria-hidden="true"></span>
+    <div class="summary-body">
+      <p class="summary-title" id="summary-title">停止中</p>
+      <p class="summary-detail" id="summary-detail"></p>
+      <p class="summary-alert" id="summary-alert" hidden></p>
+    </div>
+  </section>
+
+  <section class="permission" id="permission" hidden>
+    <p>claude.ai へのアクセスが許可されていないため、送信できません。</p>
+    <button type="button" id="grant">アクセスを許可する</button>
+  </section>
+
+  <form id="form" novalidate>
+    <div class="slots" id="slots"></div>
+    <div class="savebar" id="savebar">
+      <button type="submit" class="primary">保存</button>
+      <p class="save-msg" id="save-msg" role="status"></p>
+    </div>
+  </form>
+
+  <template id="slot-template">
+    <section class="slot">
+      <div class="slot-head">
+        <h2 class="slot-title">スロット <span data-ref="number"></span></h2>
+        <span class="pill" data-ref="pill"></span>
+        <span class="chip-unsaved" data-ref="unsaved" hidden>未保存</span>
+        <label class="switch">
+          <input type="checkbox" role="switch" data-field="enabled">
+          <span class="switch-track" aria-hidden="true"></span>
+          <span class="switch-text">有効にする</span>
+        </label>
+      </div>
+      <p class="next" data-ref="next"></p>
+      <div class="fields">
+        <div class="row">
+          <label class="field field-time">
+            <span class="field-label">送信時刻</span>
+            <input type="time" step="60" data-field="time">
+          </label>
+          <fieldset class="field repeat">
+            <legend class="field-label">繰り返し</legend>
+            <div class="segmented">
+              <label><input type="radio" value="daily" data-field="repeat"><span>毎日</span></label>
+              <label><input type="radio" value="once" data-field="repeat"><span>1回だけ</span></label>
+            </div>
+          </fieldset>
+        </div>
+        <label class="field">
+          <span class="field-label">開く URL</span>
+          <input type="url" data-field="url" placeholder="https://claude.ai/new" spellcheck="false" autocomplete="off">
+        </label>
+        <div class="row">
+          <label class="field">
+            <span class="field-label">モデル</span>
+            <select data-field="modelChoice"></select>
+          </label>
+          <label class="field field-model" data-ref="modelCustom" hidden>
+            <span class="field-label">モデル名（手入力）</span>
+            <input type="text" data-field="model" placeholder="例: Opus 5.6" spellcheck="false" autocomplete="off">
+          </label>
+          <label class="field">
+            <span class="field-label">エフォート</span>
+            <select data-field="effort"></select>
+          </label>
+          <label class="field">
+            <span class="field-label">送信前の待ち時間</span>
+            <span class="with-unit">
+              <input type="number" min="0" step="1" inputmode="numeric" data-field="waitSec">
+              <span>秒</span>
+            </span>
+          </label>
+        </div>
+        <label class="field">
+          <span class="field-label">送信する文章</span>
+          <textarea data-field="text" rows="4"></textarea>
+        </label>
+      </div>
+      <p class="last" data-ref="last"></p>
+    </section>
+  </template>
+</body>
+</html>

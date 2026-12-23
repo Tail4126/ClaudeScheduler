@@ -1,0 +1,21 @@
+# 空の Issue を許可するかどうか。
+# 現在テンプレートは bug_report.yml の 1 つだけなので true にしています。
+# feature_request テンプレートを追加したタイミングで false へ切り替えるのが自然です。
+blank_issues_enabled: true
+
+contact_links:
+  - name: "🔒 Security vulnerability / 脆弱性の報告"
+    url: "https://github.com/Tail4126/ClaudeScheduler/security/advisories/new"
+    about: "Report privately — a public issue is effectively a published exploit. See SECURITY.md. / 公開 Issue ではなく非公開でご報告ください。詳細は SECURITY.md。"
+
+  - name: "❓ Troubleshooting / トラブルシューティング"
+    url: "https://github.com/Tail4126/ClaudeScheduler#-troubleshooting"
+    about: "Nothing was sent, the model couldn't be selected, the run was skipped — most messages are explained in the README. / 送信されない、モデルを選べない、見送られた。多くのメッセージは README で解説済みです。"
+
+  - name: "⏰ Slot guide / スロット活用ガイド"
+    url: "https://github.com/Tail4126/ClaudeScheduler/blob/main/TIPS.md"
+    about: "Choosing models and times, writing messages, typing in a model that isn't listed (Japanese). / モデルと時刻の選び方、文章の書き方、一覧にないモデルの指定方法。"
+
+  - name: "💬 Questions & ideas / 質問・要望"
+    url: "https://github.com/Tail4126/ClaudeScheduler/discussions"
+    about: "Feature requests and anything without a reproducible bug. / 機能要望、再現手順のない相談はこちらへ。"

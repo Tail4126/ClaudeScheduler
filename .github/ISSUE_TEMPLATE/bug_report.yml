@@ -1,0 +1,172 @@
+name: Bug report / 不具合報告
+description: Something isn't working as expected / 動作がおかしいときはこちら
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to file a report. 報告ありがとうございます。
+
+        ⚠️ **Do not report security vulnerabilities here.** Use private reporting — see [SECURITY.md](../blob/main/SECURITY.md).
+        ⚠️ **セキュリティ上の問題はここに書かないでください。** 非公開報告をご利用ください。
+
+        ⚠️ **Issues are public.** Remove message text, chat URLs and account names. / **Issue は公開されます。** 送信した文章・チャットの URL・アカウント名は消してください。
+
+        日本語・英語のどちらでも構いません。
+
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: Before you start / 事前確認
+      options:
+        - label: I searched the existing issues and this hasn't been reported yet. / 既存の Issue を検索し、同じ報告がないことを確認した
+          required: true
+        - label: I'm using the latest version. / 最新版を使っている
+          required: true
+        - label: I was signed in to claude.ai in the same browser, and the browser was running at the scheduled time. / 同じブラウザで claude.ai にログインしていて、予定時刻にブラウザが起動していた
+          required: true
+        - label: I reproduced it with my other extensions disabled. / 他の拡張機能を無効にしても再現した
+          required: false
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: What went wrong / どこで問題が起きたか
+      options:
+        - Nothing happened at the scheduled time / 時刻になっても何も起きない
+        - Selecting the model / モデルの選択
+        - Selecting the effort / エフォートの選択
+        - Typing the message / 文章の入力
+        - Sending / 送信
+        - Settings screen / 設定画面
+        - Toolbar icon / ツールバーの表示
+        - Other / その他
+    validations:
+      required: true
+
+  - type: dropdown
+    id: browser
+    attributes:
+      label: Browser / ブラウザ
+      options:
+        - Chrome
+        - Edge
+        - Brave
+        - Other Chromium-based / その他 Chromium 系
+        - Firefox
+        - Firefox Developer Edition / Nightly
+    validations:
+      required: true
+
+  - type: input
+    id: browser-version
+    attributes:
+      label: Browser version / ブラウザのバージョン
+      placeholder: "e.g. 144.0.0.0"
+    validations:
+      required: true
+
+  - type: input
+    id: extension-version
+    attributes:
+      label: Extension version / 拡張機能のバージョン
+      description: Shown on the extensions page, or the `version` field in `manifest.json`. / 拡張機能の管理ページに表示される値、または `manifest.json` の `version`。
+      placeholder: "2.2.1"
+    validations:
+      required: true
+
+  - type: input
+    id: os
+    attributes:
+      label: OS
+      placeholder: "e.g. Windows 11 / macOS 26 / Ubuntu 24.04"
+    validations:
+      required: false
+
+  - type: dropdown
+    id: ui-language
+    attributes:
+      label: claude.ai display language / claude.ai の表示言語
+      options:
+        - 日本語
+        - English
+        - Other / その他
+    validations:
+      required: true
+
+  - type: dropdown
+    id: plan
+    attributes:
+      label: Claude plan / Claude のプラン
+      description: Which models can be selected depends on the plan. / 選べるモデルはプランによって違います。
+      options:
+        - Free
+        - Pro
+        - Max
+        - Ultra
+        - Team / Enterprise
+        - Prefer not to say / 答えない
+    validations:
+      required: false
+
+  - type: textarea
+    id: result
+    attributes:
+      label: Message shown on the slot / スロットに表示されたメッセージ
+      description: Copy the "前回 …" line at the bottom of the slot exactly as it is. This is the most useful thing you can include. / スロットの下に出る「前回 …」の行をそのまま貼ってください。これがいちばんの手がかりになります。
+      placeholder: "❌ 前回 今日 09:00: 入力欄が見つかりませんでした（…）"
+    validations:
+      required: true
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened, and what you expected / 起きたことと、期待した動作
+    validations:
+      required: true
+
+  - type: textarea
+    id: settings
+    attributes:
+      label: Slot settings / スロットの設定
+      description: Leave out the message text. / 送信する文章は書かないでください。
+      value: |
+        Repeat / 繰り返し:
+        URL (/new, project, existing chat) / URL の種類（/new・プロジェクト・既存のチャット）:
+        Model / モデル:
+        Effort / エフォート:
+        Wait / 送信前の待ち時間:
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / 再現手順
+      value: |
+        1.
+        2.
+        3.
+    validations:
+      required: false
+
+  - type: textarea
+    id: console
+    attributes:
+      label: Console output / コンソールの出力
+      description: |
+        Errors from the service worker console (opened from the extensions page) and from the claude.ai tab (F12). Check for private information first.
+
+        拡張機能ページから開けるサービスワーカーのコンソールと、開いた claude.ai のタブ（F12）に出たエラー。個人的な情報が含まれていないか確認してから貼ってください。
+      render: text
+    validations:
+      required: false
+
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else / その他
+      description: Screenshots or screen recordings, with private information hidden. / スクリーンショットや画面録画など。個人的な情報は隠してください。
+    validations:
+      required: false
